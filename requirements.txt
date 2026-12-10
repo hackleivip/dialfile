@@ -1,0 +1,23 @@
+# 运行时依赖（全部在本机离线使用）
+fastapi>=0.110
+python-multipart>=0.0.9
+pillow>=10.0
+pillow-heif>=0.16
+pillow-avif-plugin>=1.4
+pymupdf>=1.24
+reportlab>=4.0
+python-docx>=1.1
+openpyxl>=3.1
+python-pptx>=0.6.23
+fonttools>=4.40
+EbookLib>=0.18
+py7zr>=0.20
+pycdlib>=1.14
+pyshp>=2.3
+
+# 桌面外壳（窗口 / 托盘 / 全局热键）
+pywebview>=5.0
+pystray>=0.19
+
+# 打包（可选）
+pyinstaller>=6.0

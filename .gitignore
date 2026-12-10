@@ -1,0 +1,31 @@
+# 构建产物
+dist/
+dist_new/
+build/
+build_new/
+
+# 第三方二进制与语言包：用 python tools/fetch_deps.py 获取
+filee/bin/*.exe
+installer/vendor/
+installer/lang/*.isl
+
+# 测试产物
+tests/out/
+tests/shots/
+tests/_*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地工具与会话数据
+_tools/
+.workbuddy/

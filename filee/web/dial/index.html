@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+<title>格式转盘</title>
+<link rel="stylesheet" href="/dial/static/dial.css">
+</head>
+<body>
+
+<!-- ============ 自绘标题栏 ============ -->
+<header id="titlebar">
+  <div class="brand" id="brandDrag">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor"
+              stroke-width="4" stroke-dasharray="52 26" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="4" fill="currentColor"/>
+    </svg>
+    <span class="name">格式转盘</span>
+    <span class="ver" id="appVer"></span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="dial">转盘</button>
+    <button class="tab" data-view="queue">队列</button>
+    <button class="tab" data-view="formats">格式</button>
+    <button class="tab" data-view="engines">引擎</button>
+    <button class="tab" data-view="settings">设置</button>
+    <button class="tab" data-view="about">关于</button>
+  </nav>
+
+  <div class="right">
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor"
+        d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 12.5 3.1C12.3 3 12.2 3 12 3z"/></svg>
+    </button>
+    <div class="win-controls" id="winControls">
+      <button class="wc" id="winMin" title="最小化" aria-label="最小化">
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+      <button class="wc" id="winMax" title="最大化" aria-label="最大化">
+        <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+      </button>
+      <button class="wc close" id="winClose" title="关闭" aria-label="关闭">
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 左侧：转盘舞台 ============ -->
+  <section id="stage">
+
+    <div class="view active" id="view-dial">
+      <div class="dial-wrap" id="dialWrap">
+        <svg id="dial" viewBox="-290 -290 580 580" role="application" aria-label="目标格式转盘">
+          <defs>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g id="ringOuter"></g>
+          <g id="ringInner"></g>
+          <g id="needle">
+            <path d="M0,-178 L-9,-192 L9,-192 Z" class="needle"/>
+          </g>
+          <g id="idleRing" class="idle-ring">
+            <circle cx="0" cy="0" r="136" fill="none" stroke-width="2"
+                    stroke-dasharray="6 14"/>
+          </g>
+        </svg>
+
+        <div class="hub" id="hub">
+          <div class="hub-from" id="hubFrom">拖入文件</div>
+          <div class="hub-fmt" id="hubFmt">—</div>
+          <div class="hub-sub" id="hubSub">支持 390+ 种格式</div>
+          <button class="hub-go" id="hubGo" disabled>开始转换</button>
+        </div>
+      </div>
+
+      <p class="dial-hint" id="dialHint">
+        滚轮或拖动内圈旋转 · <kbd>←</kbd><kbd>→</kbd> 换格式 · <kbd>↑</kbd><kbd>↓</kbd> 换分类 · <kbd>Enter</kbd> 转换
+      </p>
+    </div>
+
+    <div class="view" id="view-queue">
+      <div class="panel-head">
+        <h2>转换队列</h2>
+        <button class="btn ghost small" id="refreshRecentBtn">刷新</button>
+      </div>
+      <div id="queueBox"></div>
+      <h3 class="sub-head">最近完成</h3>
+      <div id="recentGrid" class="recent-grid"></div>
+      <p id="recentEmpty" class="empty">还没有转换记录</p>
+    </div>
+
+    <div class="view" id="view-formats">
+      <div class="panel-head">
+        <h2>支持的格式</h2>
+        <span id="formatStats" class="stats"></span>
+      </div>
+      <div id="formatMatrix" class="format-matrix"></div>
+    </div>
+
+    <div class="view" id="view-engines">
+      <div class="panel-head">
+        <h2>可选引擎</h2>
+        <button class="btn ghost small" id="rescanBtn">重新检测</button>
+      </div>
+      <p class="note">标为“未安装”的格式会在转换时提示安装方式，核心格式不依赖它们。</p>
+      <div id="engineList" class="engine-list"></div>
+    </div>
+
+    <div class="view" id="view-settings">
+      <div class="panel-head"><h2>设置</h2></div>
+      <div class="settings" id="settingsBox"></div>
+    </div>
+
+    <div class="view" id="view-about">
+      <div class="panel-head">
+        <h2>关于</h2>
+        <span id="aboutVer" class="stats"></span>
+      </div>
+      <div id="aboutBox" class="about-page"></div>
+    </div>
+  </section>
+
+  <!-- ============ 右侧：文件与任务 ============ -->
+  <aside id="side">
+    <div class="side-block">
+      <div class="side-head">
+        <h3>文件 <span class="count" id="fileCount">0</span></h3>
+        <div class="side-actions">
+          <button class="btn ghost small" id="addBtn">添加</button>
+          <button class="btn ghost small danger" id="clearBtn">清空</button>
+        </div>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+      <p id="fileEmpty" class="empty small">把文件拖进窗口，或点“添加”</p>
+    </div>
+
+    <div class="side-block" id="targetBlock">
+      <div class="side-head">
+        <h3>目标</h3>
+        <span class="route" id="routeInfo"></span>
+      </div>
+      <div class="target-line">
+        <span class="chip src" id="srcChip">—</span>
+        <span class="arrow">→</span>
+        <span class="chip dst" id="dstChip">—</span>
+        <button class="btn ghost small" id="optionsToggle" aria-expanded="false">选项</button>
+      </div>
+      <div id="optionsBody" class="options-body hidden"></div>
+    </div>
+
+    <div class="side-block" id="outBlock">
+      <div class="side-head"><h3>输出到</h3></div>
+      <div class="out-line">
+        <span class="out-path" id="outPath">—</span>
+        <button class="btn ghost small" id="outPickBtn">更改</button>
+      </div>
+    </div>
+
+    <div class="side-block grow" id="jobBlock">
+      <div class="side-head">
+        <h3 id="jobTitle">任务</h3>
+        <button class="btn ghost small hidden" id="cancelBtn">取消</button>
+      </div>
+      <div class="job-bar"><i id="jobBar"></i></div>
+      <ul id="jobList" class="file-list job"></ul>
+      <div id="jobActions" class="job-actions hidden">
+        <button class="btn ghost small" id="openOutBtn">打开输出文件夹</button>
+        <button class="btn ghost small" id="zipBtn">打包保存</button>
+        <button class="btn ghost small" id="againBtn">再转一批</button>
+      </div>
+      <p id="jobEmpty" class="empty small">选好格式后点“开始转换”</p>
+    </div>
+  </aside>
+</main>
+
+<div id="dropveil" class="hidden">
+  <div class="veil-inner">
+    <svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 44V16m0 0-10 10m10-10 10 10"
+      fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 42v8a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4v-8" fill="none" stroke="currentColor"
+      stroke-width="3" stroke-linecap="round"/></svg>
+    <b>松手，转盘就位</b>
+  </div>
+</div>
+
+<input type="file" id="fileInput" multiple hidden>
+
+<!-- ============ 赞助二维码 ============ -->
+<div id="sponsorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle">
+  <div class="modal-card" role="document">
+    <button class="modal-x" id="sponsorClose" title="关闭" aria-label="关闭">
+      <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <h3 id="sponsorTitle">请我喝杯咖啡</h3>
+    <p class="modal-msg" id="sponsorMsg"></p>
+    <div class="qr-frame">
+      <img id="sponsorImg" alt="收款二维码">
+    </div>
+    <p class="modal-note" id="sponsorNote"></p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/dial/static/dial.js"></script>
+</body>
+</html>

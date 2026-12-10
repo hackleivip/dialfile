@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filee Web — 离线文件转换</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor"
+              stroke-width="4" stroke-dasharray="60 22" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="4.5" fill="currentColor"/>
+    </svg>
+    <div>
+      <h1>Filee Web</h1>
+      <p class="sub">拖进来 · 选格式 · 本地转换</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="home" role="tab">转换</button>
+    <button class="tab" data-view="recent" role="tab">最近</button>
+    <button class="tab" data-view="formats" role="tab">格式</button>
+    <button class="tab" data-view="engines" role="tab">引擎</button>
+  </nav>
+  <div class="actions">
+    <button id="themeBtn" class="icon-btn" title="切换主题" aria-label="切换主题">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor"
+        d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 12.5 3.1C12.3 3 12.2 3 12 3z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 转换 ================= -->
+  <section class="view active" id="view-home">
+    <div id="dropzone" class="dropzone">
+      <input type="file" id="fileInput" multiple hidden>
+      <div class="dz-inner">
+        <svg viewBox="0 0 64 64" width="64" height="64" class="dz-icon">
+          <path d="M32 42V14m0 0-9 9m9-9 9 9" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 40v8a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4v-8" fill="none"
+                stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h2>把文件拖到这里</h2>
+        <p>或者 <button class="link" id="browseBtn">点击选择文件</button> · 支持一次拖入多个</p>
+        <p class="hint">全部在本机完成，文件不会上传到任何服务器</p>
+      </div>
+    </div>
+
+    <!-- 待转换文件列表 -->
+    <div id="staging" class="staging hidden">
+      <div class="staging-head">
+        <h3>已选择 <span id="stagingCount">0</span> 个文件</h3>
+        <div class="staging-actions">
+          <button class="btn ghost" id="addMoreBtn">+ 继续添加</button>
+          <button class="btn ghost danger" id="clearBtn">清空</button>
+        </div>
+      </div>
+      <ul id="stagingList" class="file-list"></ul>
+
+      <div class="target-panel">
+        <div class="target-head">
+          <h4>转换为</h4>
+          <div class="target-search">
+            <input type="search" id="targetFilter" placeholder="搜索格式…">
+          </div>
+        </div>
+        <div id="targetGroups" class="target-groups"></div>
+      </div>
+
+      <div class="options-panel" id="optionsPanel">
+        <button class="options-toggle" id="optionsToggle" aria-expanded="false">
+          <span>高级选项</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor"
+            d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div id="optionsBody" class="options-body hidden"></div>
+      </div>
+
+      <div class="convert-bar">
+        <div id="routeInfo" class="route-info"></div>
+        <button class="btn primary big" id="convertBtn" disabled>开始转换</button>
+      </div>
+    </div>
+
+    <!-- 进度 -->
+    <div id="progress" class="progress hidden">
+      <div class="progress-head">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" class="ring-bg"/>
+            <circle cx="50" cy="50" r="42" class="ring-fg" id="ringFg"/>
+          </svg>
+          <span id="ringText" class="ring-text">0%</span>
+        </div>
+        <div class="progress-meta">
+          <h3 id="progressTitle">正在转换…</h3>
+          <p id="progressSub">准备中</p>
+          <button class="btn ghost small" id="cancelBtn">取消</button>
+        </div>
+      </div>
+      <ul id="jobList" class="file-list"></ul>
+      <div id="jobDone" class="job-done hidden">
+        <button class="btn primary" id="downloadZipBtn">打包下载全部</button>
+        <button class="btn ghost" id="newBtn">再转一批</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 最近 ================= -->
+  <section class="view" id="view-recent">
+    <div class="view-head">
+      <h2>最近转换</h2>
+      <button class="btn ghost small" id="refreshRecentBtn">刷新</button>
+    </div>
+    <div id="recentGrid" class="recent-grid"></div>
+    <p id="recentEmpty" class="empty">还没有转换记录</p>
+  </section>
+
+  <!-- ================= 格式 ================= -->
+  <section class="view" id="view-formats">
+    <div class="view-head">
+      <h2>支持的格式</h2>
+      <span id="formatStats" class="stats"></span>
+    </div>
+    <div id="formatMatrix" class="format-matrix"></div>
+  </section>
+
+  <!-- ================= 引擎 ================= -->
+  <section class="view" id="view-engines">
+    <div class="view-head">
+      <h2>可选引擎</h2>
+      <button class="btn ghost small" id="rescanBtn">重新检测</button>
+    </div>
+    <p class="note">标为“未安装”的格式会在转换时提示安装方式。核心格式不依赖这些引擎。</p>
+    <div id="engineList" class="engine-list"></div>
+  </section>
+</main>
+
+<!-- 环形菜单（donut） -->
+<div id="donut" class="donut hidden" role="menu" aria-label="目标格式">
+  <svg id="donutSvg" viewBox="-200 -200 400 400"></svg>
+  <div id="donutCenter" class="donut-center">
+    <span id="donutLabel">格式</span>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

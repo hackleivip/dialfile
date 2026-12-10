@@ -1,0 +1,27 @@
+格式转盘（DialFile）随程序附带以下第三方组件：
+
+======================================================================
+FFmpeg / FFprobe  （filee/bin/ffmpeg.exe、filee/bin/ffprobe.exe）
+======================================================================
+版本：9.1 essentials build（Windows x64 静态构建）
+来源：https://www.gyan.dev/ffmpeg/builds/
+
+许可：GNU General Public License（GPL，详见同目录 LICENSE-FFmpeg.txt）
+本构建包含 libx264、libx265、libmp3lame 等 GPL 组件，因此整体按 GPL 分发。
+
+按 GPL 要求：
+  · 你可以随本程序一起分发这两个可执行文件；
+  · 分发时必须保留 LICENSE-FFmpeg.txt 这份许可证；
+  · 你有权获得 FFmpeg 的完整源代码：
+      - 官方源码：https://ffmpeg.org/download.html
+      - 本构建对应的源码包：https://www.gyan.dev/ffmpeg/builds/ 页面上的
+        "ffmpeg-9.1-essentials_build.7z"（含源码）
+      - 也可以向本程序作者索取（GPL 第 3 条 b 款要求的书面要约）
+
+FFmpeg 官方网站：https://ffmpeg.org/
+
+======================================================================
+Microsoft Edge WebView2 运行时
+======================================================================
+不随程序分发，由安装包在检测到缺失时从微软官方下载安装：
+https://developer.microsoft.com/microsoft-edge/webview2/
