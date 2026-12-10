@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>使用教程 —— 格式转盘 DialFile | 三步上手、界面导览、快捷键</title>
+<meta name="description" content="格式转盘使用教程：三步完成第一次转换、界面各区域说明、全部快捷键、五个常见场景（批量图片、PDF 导出图片、视频转音频、文档转 PDF、数据格式互转）与故障排查。">
+<meta name="keywords" content="使用教程,怎么用,快速开始,快捷键,格式转换教程">
+<meta name="author" content="格式转盘 DialFile">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="canonical" href="https://hackleivip.github.io/dialfile/guide.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="格式转盘 DialFile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="使用教程 —— 格式转盘 DialFile | 三步上手、界面导览、快捷键">
+<meta property="og:description" content="格式转盘使用教程：三步完成第一次转换、界面各区域说明、全部快捷键、五个常见场景（批量图片、PDF 导出图片、视频转音频、文档转 PDF、数据格式互转）与故障排查。">
+<meta property="og:url" content="https://hackleivip.github.io/dialfile/guide.html">
+<meta property="og:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="使用教程 —— 格式转盘 DialFile | 三步上手、界面导览、快捷键">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用教程 —— 格式转盘 DialFile | 三步上手、界面导览、快捷键">
+<meta name="twitter:description" content="格式转盘使用教程：三步完成第一次转换、界面各区域说明、全部快捷键、五个常见场景（批量图片、PDF 导出图片、视频转音频、文档转 PDF、数据格式互转）与故障排查。">
+<meta name="twitter:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* 主题：优先读用户选择，其次跟随系统。放在 head 里避免闪烁。 */
+(function () {
+  try {
+    var saved = localStorage.getItem('dialfile-site-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://hackleivip.github.io/dialfile"}, {"@type": "ListItem", "position": 2, "name": "使用教程", "item": "https://hackleivip.github.io/dialfile/guide.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "用格式转盘转换文件", "step": [{"@type": "HowToStep", "position": 1, "text": "把文件拖进窗口，或点右侧「添加」按钮。"}, {"@type": "HowToStep", "position": 2, "text": "在转盘上选好目标格式：外圈选分类，内圈选格式。"}, {"@type": "HowToStep", "position": 3, "text": "点「开始转换」或按 Enter，结果默认写在源文件旁边。"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="格式转盘首页">
+      <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#6d5efc" stroke-width="9"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-text">格式转盘<small>DialFile</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="features.html">功能</a>
+      <a class="nav-link" href="formats.html">格式</a>
+      <a class="nav-link" href="download.html">下载</a>
+      <a class="nav-link" href="guide.html" aria-current="page">使用教程</a>
+      <a class="nav-link" href="faq.html">常见问题</a>
+      <a class="nav-link" href="about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn primary small" href="download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<nav class="breadcrumb" aria-label="面包屑"><div class="wrap"><ol><li><a href="index.html">首页</a></li><li aria-current="page">使用教程</li></ol></div></nav>
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">使用教程</span>
+  <h1>从安装到会用，只要五分钟</h1>
+  <p>这一页按「先上手、再导览、最后是常见场景」的顺序写，看完就能熟练使用。</p>
+</div></div>
+
+<section class="section" id="quickstart"><div class="wrap"><div class="section-head"><span class="eyebrow">快速开始</span><h2>三步转好第一个文件</h2><p>装好之后的第一件事。</p></div>
+<div class="steps">
+  <div class="step"><div class="num">1</div><h3>添加文件</h3><p>把文件拖进窗口，或点右侧「添加」（Ctrl+O）。列表里会显示每个文件的扩展名和大小。</p></div>
+  <div class="step"><div class="num">2</div><h3>选目标格式</h3><p>外圈选分类，内圈选格式。程序默认会停在最常用的目标上，比如图片会停在 JPG。</p></div>
+  <div class="step"><div class="num">3</div><h3>开始转换</h3><p>点中心的「开始转换」或按 Enter。进度走完后，结果就在源文件旁边。</p></div>
+</div>
+<p class="note" style="margin-top:20px">想一次处理很多文件：一次全选拖进来就行，
+程序会并行转换，任务列表里逐个显示进度。</p>
+</div></section>
+
+<section class="section alt" id="tour"><div class="wrap"><div class="section-head"><span class="eyebrow">界面导览</span><h2>界面上的每一块是干什么的</h2><p>左边是转盘，右边是文件与任务。</p></div>
+<div class="grid cols-2">
+  <figure><img class="shot" src="assets/img/dial.png" alt="格式转盘主界面，左侧是转盘，右侧是文件、目标、输出位置和任务列表" width="1164" height="721" loading="lazy" decoding="async"><figcaption>主界面：左边转盘，右边文件与任务</figcaption></figure>
+  <div>
+    <article class="card" style="margin-bottom:14px"><h3>顶部页签</h3>
+      <p>转盘、队列、格式、引擎、设置、关于。日常只用「转盘」；想看当前任务详情去「队列」，
+      想查某种格式能转成什么去「格式」，想知道哪些引擎可用去「引擎」。</p></article>
+    <article class="card" style="margin-bottom:14px"><h3>右侧面板</h3>
+      <p>文件列表 → 目标（源格式 → 目标格式 + 选项）→ 输出到 → 任务。
+      转换完成后每个结果后面都有「打开 / 另存为 / 所在文件夹」。</p></article>
+    <article class="card"><h3>标题栏</h3>
+      <p>左边是程序名和版本号，右边依次是主题切换、最小化、最大化、关闭。
+      窗口可以直接拖动标题栏移动。</p></article>
+  </div>
+</div>
+</div></section>
+
+<section class="section" id="shortcuts"><div class="wrap"><div class="section-head"><span class="eyebrow">快捷键</span><h2>键盘就能完成全部操作</h2><p>不用离开键盘。</p></div>
+<div class="table-wrap" style="max-width:720px"><table><thead><tr>
+<th>按键</th><th>作用</th></tr></thead><tbody><tr><td><kbd>← / →</kbd></td><td>在内圈切换目标格式</td></tr><tr><td><kbd>↑ / ↓</kbd></td><td>切换外圈分类</td></tr><tr><td><kbd>Enter</kbd></td><td>开始转换</td></tr><tr><td><kbd>Ctrl + O</kbd></td><td>添加文件</td></tr><tr><td><kbd>Esc</kbd></td><td>关闭弹窗</td></tr><tr><td><kbd>鼠标滚轮</kbd></td><td>在当前分类里滚动内圈</td></tr><tr><td><kbd>Ctrl + Alt + D</kbd></td><td>全局热键：唤出 / 隐藏窗口（可在设置里修改）</td></tr></tbody></table></div>
+</div></section>
+
+<section class="section alt" id="scenes"><div class="wrap"><div class="section-head"><span class="eyebrow">场景</span><h2>五个最常见的场景</h2><p>照着做就行。</p></div><div class="grid cols-2"><article class="card"><h3>把一批照片转成 JPG 并压小体积</h3><ol style="color:var(--text-2);font-size:15px"><li>把整个文件夹里的照片拖进窗口，或点「添加」一次选中多张。</li><li>外圈选「图片」，内圈转到「JPG」，点右侧「选项」把质量调到 80~85。</li><li>点「开始转换」，完成后点「打开输出文件夹」查看结果。</li></ol></article><article class="card"><h3>把 PDF 的其中几页导出成图片</h3><ol style="color:var(--text-2);font-size:15px"><li>添加 PDF，外圈选「图片」，内圈选「PNG」。</li><li>点「选项」，在「页范围」里填 3-8，渲染分辨率按需要改成 200。</li><li>开始转换，程序会按页输出图片。</li></ol></article><article class="card"><h3>从视频里抽一段转成 MP3</h3><ol style="color:var(--text-2);font-size:15px"><li>添加视频，外圈选「音频」，内圈选「MP3」。</li><li>点「选项」，填「起始时间」和「时长」，音频码率按需要选。</li><li>开始转换，结果默认在视频旁边。</li></ol></article><article class="card"><h3>把文档转成 PDF 发给别人</h3><ol style="color:var(--text-2);font-size:15px"><li>添加 docx / xlsx / pptx，外圈选「PDF」，内圈选「PDF」。</li><li>需要更小的体积就在「选项」里开压缩；需要统一页面可以设纸张和页边距。</li><li>开始转换，转换完可以直接「另存为」到桌面或发件文件夹。</li></ol></article><article class="card"><h3>把数据文件在 JSON、YAML、CSV 之间互转</h3><ol style="color:var(--text-2);font-size:15px"><li>添加 json / yaml / csv 文件，外圈选「数据」，内圈选目标格式。</li><li>「选项」里可以调缩进、文本编码、是否排序键、CSV 首行是否表头。</li><li>开始转换，格式不合法时程序会指出具体哪个文件出错，其余文件照常完成。</li></ol></article></div></div></section>
+
+<section class="section" id="tips"><div class="wrap"><div class="section-head"><span class="eyebrow">技巧</span><h2>几个值得知道的小技巧</h2><p>用对了能省不少事。</p></div>
+<div class="grid cols-3">
+  <article class="card"><h3>先看「目标」</h3><p>右侧「目标」会显示当前的转换链路，
+  如果需要中转，这里会写清楚经过哪些步骤。</p></article>
+  <article class="card"><h3>参数只影响当前这次</h3><p>「选项」里的参数改完只对这一次转换生效，
+  不会改全局设置，也不会影响下一个文件。</p></article>
+  <article class="card"><h3>输出位置可以固定</h3><p>「设置 → 输出位置」改成指定文件夹后，
+  所有结果都写到那里，适合把转换结果统一归档。</p></article>
+  <article class="card"><h3>拖不进来就用「添加」</h3><p>从资源管理器拖进窗口的文件拿不到路径，
+  结果会写到默认输出目录；用「添加」按钮或命令行启动则按路径转换，结果在源文件旁边。</p></article>
+  <article class="card"><h3>热键随时唤出</h3><p>默认 Ctrl+Alt+D 唤出或隐藏窗口，
+  配合「关闭到托盘」，可以把它当成后台小工具用。</p></article>
+  <article class="card"><h3>引擎缺失会明确提示</h3><p>某个格式需要 LibreOffice 等外部程序时，
+  任务会失败并写明缺哪个组件，装上再转即可。</p></article>
+</div>
+</div></section>
+
+<section class="section alt" id="troubleshoot"><div class="wrap"><div class="section-head"><span class="eyebrow">排查</span><h2>遇到问题先看这里</h2><p>大多数问题都能自己解决。</p></div>
+<div class="prose">
+  <h3>程序启动后没有窗口</h3>
+  <p>多半是系统缺少 WebView2 运行时。重新运行安装包会自动补装；
+  也可以从微软官网下载安装 WebView2 Runtime。</p>
+  <h3>doc / xls / ppt / wps 转不了</h3>
+  <p>这些旧版办公格式需要 LibreOffice。重新运行安装包并勾选该组件，
+  或自行安装 LibreOffice 后重启程序。</p>
+  <h3>rar 解压失败</h3>
+  <p>需要 7-Zip。安装包里可以勾选，也可以自行安装。</p>
+  <h3>结果没在源文件旁边</h3>
+  <p>如果文件是从资源管理器拖进窗口的，结果会写到默认输出目录；
+  用「添加」按钮或命令行参数进入的文件才会按路径转换。</p>
+  <h3>转换报「格式不支持」</h3>
+  <p>检查一下扩展名是否正确，以及目标格式是否在「格式」页签的可选范围内。
+  也可以到 <a href="formats.html">格式大全</a> 查这种格式能转出多少种目标。</p>
+</div>
+</div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about"><h2>格式转盘 DialFile</h2><p>一个转盘，转出你要的格式。Windows 桌面版格式转换工具，394 种格式、9639 条转换路线，全部在本机离线完成。</p><p><a href="https://github.com/hackleivip/dialfile" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">问题反馈</a></p></div>
+    <div class="footer-col"><h2>产品</h2><ul><li><a href="features.html">功能特性</a></li><li><a href="formats.html">格式大全</a></li><li><a href="download.html">下载安装</a></li><li><a href="changelog.html">更新日志</a></li></ul></div>
+    <div class="footer-col"><h2>使用</h2><ul><li><a href="guide.html#quickstart">快速开始</a></li><li><a href="guide.html#tour">界面导览</a></li><li><a href="guide.html#shortcuts">快捷键</a></li><li><a href="faq.html">常见问题</a></li></ul></div>
+    <div class="footer-col"><h2>支持</h2><ul><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">报告问题</a></li><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">功能建议</a></li><li><a href="about.html#sponsor">赞助作者</a></li><li><a href="https://github.com/hackleivip/dialfile/releases" rel="noopener">全部版本</a></li></ul></div>
+    <div class="footer-col"><h2>关于</h2><ul><li><a href="about.html">关于格式转盘</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT 许可证</a></li><li><a href="about.html#third-party">第三方组件</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 格式转盘 DialFile · 源码以 <a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT</a> 授权开源</p>
+    <p class="foot-note">转换全部在本机完成，文件不上传、不联网。</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

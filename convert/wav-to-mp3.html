@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WAV 转 MP3 —— 格式转盘 DialFile | 本机离线转换</title>
+<meta name="description" content="WAV 转 MP3：用格式转盘在本机离线完成，无损音频转成 MP3，体积小一大截。 支持批量转换，文件不上传，免费开源。">
+<meta name="keywords" content="wav转mp3,wav to mp3,WAV转MP3,格式转换,离线转换">
+<meta name="author" content="格式转盘 DialFile">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="canonical" href="https://hackleivip.github.io/dialfile/convert/wav-to-mp3.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="格式转盘 DialFile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="WAV 转 MP3 —— 格式转盘 DialFile | 本机离线转换">
+<meta property="og:description" content="WAV 转 MP3：用格式转盘在本机离线完成，无损音频转成 MP3，体积小一大截。 支持批量转换，文件不上传，免费开源。">
+<meta property="og:url" content="https://hackleivip.github.io/dialfile/convert/wav-to-mp3.html">
+<meta property="og:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WAV 转 MP3 —— 格式转盘 DialFile | 本机离线转换">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WAV 转 MP3 —— 格式转盘 DialFile | 本机离线转换">
+<meta name="twitter:description" content="WAV 转 MP3：用格式转盘在本机离线完成，无损音频转成 MP3，体积小一大截。 支持批量转换，文件不上传，免费开源。">
+<meta name="twitter:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+/* 主题：优先读用户选择，其次跟随系统。放在 head 里避免闪烁。 */
+(function () {
+  try {
+    var saved = localStorage.getItem('dialfile-site-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://hackleivip.github.io/dialfile"}, {"@type": "ListItem", "position": 2, "name": "格式", "item": "https://hackleivip.github.io/dialfile/formats.html"}, {"@type": "ListItem", "position": 3, "name": "WAV → MP3", "item": "https://hackleivip.github.io/dialfile/convert/wav-to-mp3.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WAV 转 MP3 需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。格式转盘在本机完成转换，文件不会上传到任何服务器，断网也能用。"}}, {"@type": "Question", "name": "WAV 转 MP3 需要装别的软件吗？", "acceptedAnswer": {"@type": "Answer", "text": "主程序装好就能用。音视频相关格式由内置的 FFmpeg 处理；只有少数旧版办公格式、rar 解压等需要额外的可选组件，转换失败时会明确提示缺哪个。"}}, {"@type": "Question", "name": "一次能转多个 WAV 文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。一次拖进多个文件，程序会并行转换并逐个显示进度，某个文件失败不影响其余文件，结束后还能整批打包成一个 ZIP。"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "格式转盘 DialFile", "alternateName": "DialFile", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.1", "releaseNotes": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.1", "downloadUrl": "https://github.com/hackleivip/dialfile/releases/download/v1.0.1/DialFile-1.0.1-setup.exe", "installUrl": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.1", "fileSize": "183 MB", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "一个转盘，转出你要的格式。Windows 桌面版格式转换工具，支持 394 种格式、9639 条转换路线，全部在本机离线完成。", "url": "https://hackleivip.github.io/dialfile", "image": "https://hackleivip.github.io/dialfile/assets/img/og.png", "publisher": {"@type": "Organization", "name": "格式转盘 DialFile", "url": "https://hackleivip.github.io/dialfile"}, "featureList": ["394 种格式、9639 条转换路线、18 个大类", "转盘式界面，键盘、鼠标滚轮、拖动都能操作", "批量转换，逐个进度，失败不影响其他文件", "全部在本机离线完成，文件不上传", "内置 FFmpeg，音视频转换开箱即用"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="格式转盘首页">
+      <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#6d5efc" stroke-width="9"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-text">格式转盘<small>DialFile</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a class="nav-link" href="../index.html">首页</a>
+      <a class="nav-link" href="../features.html">功能</a>
+      <a class="nav-link" href="../formats.html" aria-current="page">格式</a>
+      <a class="nav-link" href="../download.html">下载</a>
+      <a class="nav-link" href="../guide.html">使用教程</a>
+      <a class="nav-link" href="../faq.html">常见问题</a>
+      <a class="nav-link" href="../about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn primary small" href="../download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<nav class="breadcrumb" aria-label="面包屑"><div class="wrap"><ol><li><a href="../index.html">首页</a></li><li><a href="../formats.html">格式</a></li><li aria-current="page">WAV → MP3</li></ol></div></nav>
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">音频 → 音频</span>
+  <h1>WAV 转 MP3</h1>
+  <p>无损音频转成 MP3，体积小一大截。</p>
+</div></div>
+
+<section class="section tight"><div class="wrap"><div class="grid cols-2">
+  <div>
+    <h2>怎么做</h2>
+    <ol class="prose">
+      <li>把 <code>WAV</code> 文件拖进格式转盘窗口，或点右侧「添加」。</li>
+      <li>外圈选「音频」，内圈转到 <code>MP3</code>。</li>
+      <li>点「开始转换」（或按 Enter），结果默认写在源文件旁边。</li>
+    </ol>
+    <p class="note">直接转换，一步完成。</p>
+    <h3>这条转换用到什么</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px"><span class="pill ok">FFmpeg（已内置）</span></div>
+    <h3>可以调的参数</h3><ul class="chips" style="gap:8px"><li>视频编码</li><li>画质(CRF)</li><li>编码速度</li><li>分辨率</li><li>帧率</li><li>音频编码</li><li>音频码率</li><li>保留字幕轨</li><li>起始时间</li><li>时长</li><li>均分段落数</li><li>GIF 帧率</li></ul>
+  </div>
+  <div>
+    <figure><img class="shot" src="../assets/img/dial.png" alt="格式转盘界面：选中 MP3 作为目标格式后开始转换" width="1164" height="721" loading="lazy" decoding="async"></figure>
+    <article class="card">
+      <h3>为什么在本机转</h3>
+      <p>在线转换网站要把文件传到别人的服务器，通常还限制大小和数量。
+      格式转盘在你的电脑上完成转换：私密文件不外泄，几个 G 的视频和上百个文件都没问题，
+      断网也能用，而且免费、无广告。</p>
+    </article>
+  </div>
+</div></div></section>
+
+<section class="section alt"><div class="wrap"><div class="section-head"><span class="eyebrow">相关</span><h2>相关的转换</h2><p>同一个大类里的其他常用转换。</p></div><ul class="chips"><li><a class="chip" href="mp4-to-mp3.html">MP4 → MP3</a></li><li><a class="chip" href="flac-to-mp3.html">FLAC → MP3</a></li></ul></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">常见问题</span><h2>关于这个转换的常见问题</h2><p></p></div><div class="faq"><details><summary>WAV 转 MP3 需要联网吗？</summary><div class="faq-body"><p>不需要。格式转盘在本机完成转换，文件不会上传到任何服务器，断网也能用。</p></div></details><details><summary>WAV 转 MP3 需要装别的软件吗？</summary><div class="faq-body"><p>主程序装好就能用。音视频相关格式由内置的 FFmpeg 处理；只有少数旧版办公格式、rar 解压等需要额外的可选组件，转换失败时会明确提示缺哪个。</p></div></details><details><summary>一次能转多个 WAV 文件吗？</summary><div class="faq-body"><p>可以。一次拖进多个文件，程序会并行转换并逐个显示进度，某个文件失败不影响其余文件，结束后还能整批打包成一个 ZIP。</p></div></details></div></div></section>
+
+<section class="section"><div class="wrap"><div class="cta">
+  <h2>现在就用格式转盘转 WAV</h2>
+  <p>免费下载，183 MB，装完就能用。</p>
+  <div class="hero-actions">
+    <a class="btn primary big" href="../download.html">下载 v1.0.1</a>
+    <a class="btn big" href="../formats.html#audio">查看更多 音频 格式</a>
+  </div>
+</div></div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about"><h2>格式转盘 DialFile</h2><p>一个转盘，转出你要的格式。Windows 桌面版格式转换工具，394 种格式、9639 条转换路线，全部在本机离线完成。</p><p><a href="https://github.com/hackleivip/dialfile" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">问题反馈</a></p></div>
+    <div class="footer-col"><h2>产品</h2><ul><li><a href="../features.html">功能特性</a></li><li><a href="../formats.html">格式大全</a></li><li><a href="../download.html">下载安装</a></li><li><a href="../changelog.html">更新日志</a></li></ul></div>
+    <div class="footer-col"><h2>使用</h2><ul><li><a href="../guide.html#quickstart">快速开始</a></li><li><a href="../guide.html#tour">界面导览</a></li><li><a href="../guide.html#shortcuts">快捷键</a></li><li><a href="../faq.html">常见问题</a></li></ul></div>
+    <div class="footer-col"><h2>支持</h2><ul><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">报告问题</a></li><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">功能建议</a></li><li><a href="../about.html#sponsor">赞助作者</a></li><li><a href="https://github.com/hackleivip/dialfile/releases" rel="noopener">全部版本</a></li></ul></div>
+    <div class="footer-col"><h2>关于</h2><ul><li><a href="../about.html">关于格式转盘</a></li><li><a href="../privacy.html">隐私政策</a></li><li><a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT 许可证</a></li><li><a href="../about.html#third-party">第三方组件</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 格式转盘 DialFile · 源码以 <a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT</a> 授权开源</p>
+    <p class="foot-note">转换全部在本机完成，文件不上传、不联网。</p>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

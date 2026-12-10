@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于格式转盘 DialFile —— 设计理念、技术栈、许可证与联系方式</title>
+<meta name="description" content="关于格式转盘（DialFile）：为什么做成转盘、设计原则、技术栈、MIT 开源许可、第三方组件清单、赞助方式与问题反馈渠道。">
+<meta name="keywords" content="关于,格式转盘,DialFile,开源,MIT,技术栈">
+<meta name="author" content="格式转盘 DialFile">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="canonical" href="https://hackleivip.github.io/dialfile/about.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="格式转盘 DialFile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="关于格式转盘 DialFile —— 设计理念、技术栈、许可证与联系方式">
+<meta property="og:description" content="关于格式转盘（DialFile）：为什么做成转盘、设计原则、技术栈、MIT 开源许可、第三方组件清单、赞助方式与问题反馈渠道。">
+<meta property="og:url" content="https://hackleivip.github.io/dialfile/about.html">
+<meta property="og:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="关于格式转盘 DialFile —— 设计理念、技术栈、许可证与联系方式">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于格式转盘 DialFile —— 设计理念、技术栈、许可证与联系方式">
+<meta name="twitter:description" content="关于格式转盘（DialFile）：为什么做成转盘、设计原则、技术栈、MIT 开源许可、第三方组件清单、赞助方式与问题反馈渠道。">
+<meta name="twitter:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* 主题：优先读用户选择，其次跟随系统。放在 head 里避免闪烁。 */
+(function () {
+  try {
+    var saved = localStorage.getItem('dialfile-site-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://hackleivip.github.io/dialfile"}, {"@type": "ListItem", "position": 2, "name": "关于", "item": "https://hackleivip.github.io/dialfile/about.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="格式转盘首页">
+      <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#6d5efc" stroke-width="9"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-text">格式转盘<small>DialFile</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="features.html">功能</a>
+      <a class="nav-link" href="formats.html">格式</a>
+      <a class="nav-link" href="download.html">下载</a>
+      <a class="nav-link" href="guide.html">使用教程</a>
+      <a class="nav-link" href="faq.html">常见问题</a>
+      <a class="nav-link" href="about.html" aria-current="page">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn primary small" href="download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<nav class="breadcrumb" aria-label="面包屑"><div class="wrap"><ol><li><a href="index.html">首页</a></li><li aria-current="page">关于</li></ol></div></nav>
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">关于</span>
+  <h1>关于格式转盘</h1>
+  <p>一个转盘，转出你要的格式。</p>
+</div></div>
+
+<section class="section tight"><div class="wrap"><div class="prose">
+  <h2>它是什么</h2>
+  <p>格式转盘（DialFile）是一款 Windows 桌面版的格式转换工具：把文件拖进窗口，
+     在转盘上选好目标格式，点一下「开始转换」就好。
+     覆盖 18 个大类、394 种格式、9639 条转换路线，
+     程序会自动规划最省事的那条路。</p>
+  <p>所有转换都在你自己的电脑上完成：不上传文件、不联网、不收集任何个人信息。</p>
+
+  <h2>为什么做成转盘</h2>
+  <p>传统的转换工具要么让你在长长的下拉列表里翻格式，要么让你先选「输入类型」再选「输出类型」。
+     格式转盘把这件事改成一个更符合直觉的动作：外圈是分类，内圈是格式，指针指向哪个就是哪个。
+     滚轮、拖动、点扇区、方向键都能操作，选格式这件事本身变得很快。</p>
+
+  <h2>几条设计原则</h2>
+  <ul>
+    <li><b>离线优先。</b>文件不出本机是默认状态，不是可选功能。</li>
+    <li><b>能做就自动做。</b>多跳中转、并行转换、失败隔离，都不需要用户配置。</li>
+    <li><b>该有的都有，不该有的不添。</b>没有账号、没有广告、没有水印、没有遥测。</li>
+    <li><b>参数可以细调，但不调也能用。</b>默认值就是最常用的那一档。</li>
+  </ul>
+
+  <h2>技术栈</h2>
+  <p>界面是自绘的无边框窗口加转盘式前端，转换内核由 Python 编写，
+     格式注册表把每条转换建模成图上的一条边，路由用 Dijkstra 最短路径算法规划。
+     图片、PDF、文档、表格、演示、电子书、字幕、压缩、字体、数据、3D、地理、CAD、调色板
+     各有专门的引擎；音视频由内置的 FFmpeg 处理。</p>
+</div></div></section>
+
+<section class="section alt" id="version"><div class="wrap"><div class="section-head"><span class="eyebrow">版本</span><h2>当前版本</h2><p></p></div>
+<div class="grid cols-3">
+  <article class="card"><h3>版本</h3><p>v1.0.1（发布于 2026-12-10）</p></article>
+  <article class="card"><h3>平台</h3><p>64 位 Windows 10（1809 及以上）/ Windows 11</p></article>
+  <article class="card"><h3>许可证</h3><p>MIT 开源，可自由使用、修改和再分发</p></article>
+</div>
+<p style="margin-top:18px"><a href="changelog.html">查看更新日志 →</a> ·
+<a href="https://github.com/hackleivip/dialfile/releases/tag/v1.0.1" rel="noopener">本次发布说明 →</a></p>
+</div></section>
+
+<section class="section" id="third-party"><div class="wrap"><div class="section-head"><span class="eyebrow">组件</span><h2>第三方组件</h2><p>版权归各自作者所有，按其各自的许可协议授权。</p></div>
+<div class="table-wrap"><table><thead><tr><th>组件</th><th>用途</th></tr></thead>
+<tbody><tr><td><b>LibreOffice</b></td><td>doc / xls / ppt / wps / odt 等旧版办公格式</td></tr><tr><td><b>Ghostscript</b></td><td>PDF/A 输出、EPS / PS 矢量文件</td></tr><tr><td><b>7-Zip</b></td><td>rar 等压缩包的解压</td></tr><tr><td><b>calibre</b></td><td>mobi / azw3 输出，以及 lit / lrf / pdb / chm 等少见电子书</td></tr><tr><td><b>FontForge</b></td><td>bdf / pcf 位图字体转矢量字体</td></tr><tr><td><b>FFmpeg</b></td><td>视频、音频、字幕的全部转换</td></tr></tbody></table></div>
+<p class="note" style="margin-top:16px">FFmpeg 以 GPL-3.0 授权，随安装包分发，
+许可证文本见仓库中的 <code>filee/bin/LICENSE-FFmpeg.txt</code>。
+LibreOffice（MPL-2.0）、Ghostscript（AGPL-3.0）、7-Zip（LGPL-2.1）、calibre、FontForge
+属于可选组件，不随安装包分发。</p>
+</div></section>
+
+<section class="section alt" id="sponsor"><div class="wrap"><div class="section-head"><span class="eyebrow">赞助</span><h2>请我喝杯咖啡</h2><p>如果这个小工具帮你省下了时间。</p></div>
+<div class="prose">
+  <p>格式转盘完全免费，也没有广告。如果你觉得它有用，欢迎随手赞助一杯咖啡，金额随意。
+     每一份支持，都是继续把它做下去的动力。</p>
+  <p>赞助入口在程序的「关于」页：点「赞助」按钮会弹出微信收款码，扫码即可。</p>
+</div>
+</div></section>
+
+<section class="section" id="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">联系</span><h2>反馈与联系</h2><p>有问题、有想法都欢迎说。</p></div>
+<div class="grid cols-2">
+  <article class="card"><h3>问题反馈</h3>
+    <p>到 <a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">GitHub Issues</a> 提交，
+    附上文件格式、目标格式和报错信息更容易复现。</p></article>
+  <article class="card"><h3>源码</h3>
+    <p>全部源码在 <a href="https://github.com/hackleivip/dialfile" rel="noopener">GitHub 仓库</a>，
+    采用 MIT 许可，欢迎提 PR。</p></article>
+</div>
+</div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about"><h2>格式转盘 DialFile</h2><p>一个转盘，转出你要的格式。Windows 桌面版格式转换工具，394 种格式、9639 条转换路线，全部在本机离线完成。</p><p><a href="https://github.com/hackleivip/dialfile" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">问题反馈</a></p></div>
+    <div class="footer-col"><h2>产品</h2><ul><li><a href="features.html">功能特性</a></li><li><a href="formats.html">格式大全</a></li><li><a href="download.html">下载安装</a></li><li><a href="changelog.html">更新日志</a></li></ul></div>
+    <div class="footer-col"><h2>使用</h2><ul><li><a href="guide.html#quickstart">快速开始</a></li><li><a href="guide.html#tour">界面导览</a></li><li><a href="guide.html#shortcuts">快捷键</a></li><li><a href="faq.html">常见问题</a></li></ul></div>
+    <div class="footer-col"><h2>支持</h2><ul><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">报告问题</a></li><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">功能建议</a></li><li><a href="about.html#sponsor">赞助作者</a></li><li><a href="https://github.com/hackleivip/dialfile/releases" rel="noopener">全部版本</a></li></ul></div>
+    <div class="footer-col"><h2>关于</h2><ul><li><a href="about.html">关于格式转盘</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT 许可证</a></li><li><a href="about.html#third-party">第三方组件</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 格式转盘 DialFile · 源码以 <a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT</a> 授权开源</p>
+    <p class="foot-note">转换全部在本机完成，文件不上传、不联网。</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

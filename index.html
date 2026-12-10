@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>格式转盘 DialFile —— 一个转盘，转出你要的格式 | 本机离线文件格式转换工具</title>
+<meta name="description" content="格式转盘（DialFile）是 Windows 桌面版格式转换工具：支持 394 种格式、9639 条转换路线、18 个大类，转盘式界面、批量转换、完全本机离线、免费开源 MIT。">
+<meta name="keywords" content="格式转换,文件转换,格式转盘,DialFile,离线转换,图片转换,PDF转换,视频转换,批量转换,Windows">
+<meta name="author" content="格式转盘 DialFile">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="canonical" href="https://hackleivip.github.io/dialfile/index.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="格式转盘 DialFile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="格式转盘 DialFile —— 一个转盘，转出你要的格式 | 本机离线文件格式转换工具">
+<meta property="og:description" content="格式转盘（DialFile）是 Windows 桌面版格式转换工具：支持 394 种格式、9639 条转换路线、18 个大类，转盘式界面、批量转换、完全本机离线、免费开源 MIT。">
+<meta property="og:url" content="https://hackleivip.github.io/dialfile/index.html">
+<meta property="og:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="格式转盘 DialFile —— 一个转盘，转出你要的格式 | 本机离线文件格式转换工具">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="格式转盘 DialFile —— 一个转盘，转出你要的格式 | 本机离线文件格式转换工具">
+<meta name="twitter:description" content="格式转盘（DialFile）是 Windows 桌面版格式转换工具：支持 394 种格式、9639 条转换路线、18 个大类，转盘式界面、批量转换、完全本机离线、免费开源 MIT。">
+<meta name="twitter:image" content="https://hackleivip.github.io/dialfile/assets/img/og.png">
+
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* 主题：优先读用户选择，其次跟随系统。放在 head 里避免闪烁。 */
+(function () {
+  try {
+    var saved = localStorage.getItem('dialfile-site-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "格式转盘 DialFile", "url": "https://hackleivip.github.io/dialfile", "inLanguage": "zh-CN", "description": "格式转盘官网：Windows 桌面版格式转换工具，支持 394 种格式，本机离线、免费开源。"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "格式转盘 DialFile", "alternateName": "DialFile", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.1", "releaseNotes": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.1", "downloadUrl": "https://github.com/hackleivip/dialfile/releases/download/v1.0.1/DialFile-1.0.1-setup.exe", "installUrl": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.1", "fileSize": "183 MB", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "一个转盘，转出你要的格式。Windows 桌面版格式转换工具，支持 394 种格式、9639 条转换路线，全部在本机离线完成。", "url": "https://hackleivip.github.io/dialfile", "image": "https://hackleivip.github.io/dialfile/assets/img/og.png", "publisher": {"@type": "Organization", "name": "格式转盘 DialFile", "url": "https://hackleivip.github.io/dialfile"}, "featureList": ["394 种格式、9639 条转换路线、18 个大类", "转盘式界面，键盘、鼠标滚轮、拖动都能操作", "批量转换，逐个进度，失败不影响其他文件", "全部在本机离线完成，文件不上传", "内置 FFmpeg，音视频转换开箱即用"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="格式转盘首页">
+      <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#6d5efc" stroke-width="9"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-text">格式转盘<small>DialFile</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a class="nav-link" href="index.html" aria-current="page">首页</a>
+      <a class="nav-link" href="features.html">功能</a>
+      <a class="nav-link" href="formats.html">格式</a>
+      <a class="nav-link" href="download.html">下载</a>
+      <a class="nav-link" href="guide.html">使用教程</a>
+      <a class="nav-link" href="faq.html">常见问题</a>
+      <a class="nav-link" href="about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn primary small" href="download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Windows 桌面版 · v1.0.1</span>
+    <h1>一个转盘，<span class="grad">转出你要的格式</span></h1>
+    <p class="hero-sub">把文件拖进窗口，在转盘上选好目标格式，点一下「开始转换」就好。图片、文档、表格、演示、音视频、电子书、压缩包、字体、CAD、3D……394 种格式、9639 条转换路线，程序自动规划最省事的那条路。</p>
+    <div class="hero-actions">
+      <a class="btn primary big" href="download.html">免费下载<span class="btn-sub">183 MB · Windows 10/11</span></a>
+      <a class="btn big" href="formats.html">查看支持的格式</a>
+    </div>
+    <div class="hero-meta"><span class="pill">Windows 10 / 11（64 位）</span><span class="pill">免费 · 开源 MIT</span><span class="pill">完全本机离线</span><span class="pill">无需注册</span></div>
+  </div>
+  <div><figure><img class="shot" src="assets/img/dial.png" alt="格式转盘主界面：外圈是分类，内圈是目标格式，中心显示当前目标格式和开始转换按钮" width="1164" height="721" loading="lazy" decoding="async"></figure></div>
+</div></section>
+
+<section class="section alt tight"><div class="wrap"><div class="section-head"><span class="eyebrow">数据</span><h2>一个转盘背后是多大的格式库</h2><p>格式、路线、分类数量都来自程序内置的注册表，官网上的数字和软件里显示的完全一致。</p></div><div class="stats"><div class="stat"><b>394</b><span>种格式</span></div><div class="stat"><b>9,639</b><span>条转换路线</span></div><div class="stat"><b>18</b><span>个大类</span></div><div class="stat"><b>0</b><span>文件上传</span></div></div></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">上手</span><h2>三步就能转好一个文件</h2><p>没有复杂的设置面板，也没有层层展开的菜单。</p></div><div class="steps"><div class="step"><div class="num">1</div><h3>添加文件</h3><p>把文件拖进窗口，或点右侧「添加」按钮；也可以在命令行里带着文件启动程序。一次拖多少个都行，列表里会显示每个文件的大小。</p></div><div class="step"><div class="num">2</div><h3>转动转盘选格式</h3><p>外圈是分类，内圈是该分类下的目标格式，中心显示当前目标。滚轮、拖动内圈、点扇区，或者用方向键都能转；程序会优先把最常用的格式停在指针下。</p></div><div class="step"><div class="num">3</div><h3>开始转换</h3><p>点中心的「开始转换」或按 Enter。结果默认写在源文件旁边，转换完可以直接打开、另存为、定位到所在文件夹，或者把整批结果打包保存。</p></div></div></div></section>
+
+<section class="section alt"><div class="wrap"><div class="section-head"><span class="eyebrow">能力</span><h2>转换器该有的都有，不该有的一概没有</h2><p>我们把常用的做扎实，把用不上的东西全部砍掉。</p></div><div class="grid cols-4"><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span><h3>转盘选格式，不用翻菜单</h3><p>18 个大类排在外圈，目标格式排在内圈。指针永远指向正上方那一格，滚轮、拖动、点扇区、键盘都能操作，选格式像拨电话一样直观。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 18h4a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17 3l4 3-4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>自动规划转换路线</h3><p>每条转换都是图上的一条边，程序用最短路径算法找最省事的链路。遇到没有直接转换的组合，会自动经由中间格式中转（最多 3 跳），不需要你操心。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="4" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 20h10a2.5 2.5 0 0 0 2.5-2.5V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>批量转换，逐个汇报</h3><p>1 个文件和 100 个文件是同一套流程：并行转换、逐条进度，某个文件失败不影响其余文件，最后还能整批打包成一个 ZIP。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>100% 本机离线</h3><p>所有转换都在你自己的电脑上完成，文件不上传、不联网、不收集任何个人信息。只有「检查更新」会去 GitHub 看一下版本号，断网也能正常用。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><h3>转换参数可调</h3><p>点「选项」就能调质量、缩放、裁剪、旋转、灰度、PDF 页范围与压缩、视频编码与码率、裁剪片段、GIF 帧率、CSV 分隔符等几十项参数，不改默认值也能用。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><h3>音视频开箱即用</h3><p>FFmpeg 与 FFprobe 已经打包进安装包，装完就能转视频、音频、字幕，不需要再装任何东西，也不需要配环境变量。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>像个正经桌面软件</h3><p>无边框窗口配自绘标题栏、托盘图标、全局热键（默认 Ctrl+Alt+D）、窗口置顶、关闭到托盘、单实例接力：已经开着程序时再拖文件进去，会直接交给它处理。</p></article><article class="card"><span class="card-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></span><h3>深色、浅色、跟随系统</h3><p>标题栏的月亮按钮或「关于」页都能一键换主题，三种模式随时切换，晚上用深色不刺眼。</p></article></div></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">格式</span><h2>18 个大类，394 种格式</h2><p>程序会自动规划格式之间的最佳路径，必要时经由 PDF、图片这类枢纽格式中转，最多 3 跳。</p></div><div class="cat-grid"><a class="cat" href="formats.html#image"><b>图片<span>63 种</span></b><div class="sample">APNG · ARW · AVIF · BMP · BW · CR2</div></a><a class="cat" href="formats.html#vector"><b>矢量<span>12 种</span></b><div class="sample">AI · AIT · CANVAS · CDR · CGM · EPS</div></a><a class="cat" href="formats.html#pdf"><b>PDF<span>2 种</span></b><div class="sample">PDF · PDFA</div></a><a class="cat" href="formats.html#document"><b>文档<span>19 种</span></b><div class="sample">ABW · DOC · DOCM · DOCX · DOT · DOTM</div></a><a class="cat" href="formats.html#spreadsheet"><b>表格<span>16 种</span></b><div class="sample">DIF · ET · ETT · FODS · NUMBERS · ODS</div></a><a class="cat" href="formats.html#presentation"><b>演示文稿<span>13 种</span></b><div class="sample">FODP · KEY · ODP · OTP · POT · POTM</div></a><a class="cat" href="formats.html#text"><b>文本<span>37 种</span></b><div class="sample">ADOC · ASCIIDOC · BAT · CFG · CMD · COMMAND</div></a><a class="cat" href="formats.html#ebook"><b>电子书<span>19 种</span></b><div class="sample">AZW · AZW3 · AZW4 · CB7 · CBR · CBT</div></a><a class="cat" href="formats.html#video"><b>视频<span>29 种</span></b><div class="sample">3G2 · 3GP · ASF · AV1 · AVI · DAT</div></a><a class="cat" href="formats.html#audio"><b>音频<span>40 种</span></b><div class="sample">AAC · AC3 · AIF · AIFC · AIFF · AMR</div></a><a class="cat" href="formats.html#subtitle"><b>字幕<span>14 种</span></b><div class="sample">ASS · DFXP · KRC · LRC · MICRODVD · SAMI</div></a><a class="cat" href="formats.html#archive"><b>压缩包<span>38 种</span></b><div class="sample">7Z · AAB · ALZ · APK · APKM · APKS</div></a><a class="cat" href="formats.html#font"><b>字体<span>12 种</span></b><div class="sample">BDF · EOT · FON · OTF · PCF · PFA</div></a><a class="cat" href="formats.html#data"><b>数据<span>35 种</span></b><div class="sample">CSS · CSV · DIR · DST · EXP · FA</div></a><a class="cat" href="formats.html#model3d"><b>3D 模型<span>13 种</span></b><div class="sample">3DS · 3MF · DAE · FBX · GLB · GLTF</div></a><a class="cat" href="formats.html#geo"><b>地理数据<span>9 种</span></b><div class="sample">FIT · GEOJSON · GML · GPX · KML · KMZ</div></a><a class="cat" href="formats.html#cad"><b>CAD<span>19 种</span></b><div class="sample">CNC · DWG · DXF · GBL · GBO · GBR</div></a><a class="cat" href="formats.html#palette"><b>调色板<span>4 种</span></b><div class="sample">ACT · GPL · HEX · PAL</div></a></div><div style="margin-top:26px"><h3>热门转换</h3><ul class="chips"><li><a class="chip" href="convert/heic-to-jpg.html">HEIC → JPG</a></li><li><a class="chip" href="convert/webp-to-png.html">WEBP → PNG</a></li><li><a class="chip" href="convert/png-to-jpg.html">PNG → JPG</a></li><li><a class="chip" href="convert/jpg-to-pdf.html">JPG → PDF</a></li><li><a class="chip" href="convert/svg-to-png.html">SVG → PNG</a></li><li><a class="chip" href="convert/pdf-to-jpg.html">PDF → JPG</a></li><li><a class="chip" href="convert/pdf-to-docx.html">PDF → DOCX</a></li><li><a class="chip" href="convert/docx-to-pdf.html">DOCX → PDF</a></li><li><a class="chip" href="convert/xlsx-to-pdf.html">XLSX → PDF</a></li><li><a class="chip" href="convert/pptx-to-pdf.html">PPTX → PDF</a></li><li><a class="chip" href="convert/epub-to-pdf.html">EPUB → PDF</a></li><li><a class="chip" href="convert/mp4-to-mp3.html">MP4 → MP3</a></li><li><a class="chip" href="convert/mov-to-mp4.html">MOV → MP4</a></li><li><a class="chip" href="convert/mkv-to-mp4.html">MKV → MP4</a></li><li><a class="chip" href="convert/wav-to-mp3.html">WAV → MP3</a></li><li><a class="chip" href="convert/flac-to-mp3.html">FLAC → MP3</a></li><li><a class="chip" href="convert/rar-to-zip.html">RAR → ZIP</a></li><li><a class="chip" href="convert/png-to-svg.html">PNG → SVG</a></li><li><a class="chip" href="convert/srt-to-vtt.html">SRT → VTT</a></li><li><a class="chip" href="convert/csv-to-xlsx.html">CSV → XLSX</a></li><li><a class="chip" href="convert/xlsx-to-csv.html">XLSX → CSV</a></li><li><a class="chip" href="convert/md-to-pdf.html">MD → PDF</a></li><li><a class="chip" href="convert/html-to-pdf.html">HTML → PDF</a></li><li><a class="chip" href="convert/mp4-to-gif.html">MP4 → GIF</a></li><li><a class="chip" href="convert/docx-to-md.html">DOCX → MD</a></li><li><a class="chip" href="convert/json-to-yaml.html">JSON → YAML</a></li><li><a class="chip" href="convert/ttf-to-woff2.html">TTF → WOFF2</a></li><li><a class="chip" href="convert/dwg-to-dxf.html">DWG → DXF</a></li><li><a class="chip" href="convert/geojson-to-kml.html">GEOJSON → KML</a></li><li><a class="chip" href="convert/stl-to-obj.html">STL → OBJ</a></li></ul><p style="margin-top:16px"><a href="formats.html">查看全部 394 种格式 →</a></p></div></div></section>
+
+<section class="section alt"><div class="wrap"><div class="section-head"><span class="eyebrow">界面</span><h2>真实界面，不是效果图</h2><p>下面这些截图都取自程序本身。</p></div><div class="grid cols-2"><figure><img class="shot" src="assets/img/dial.png" alt="格式转盘主界面：外圈是分类，内圈是目标格式，中心显示当前目标格式和开始转换按钮" width="1164" height="721" loading="lazy" decoding="async"><figcaption>转盘主界面：外圈分类、内圈格式、中心是当前目标和「开始转换」</figcaption></figure><figure><img class="shot" src="assets/img/done.png" alt="转换完成后的界面：任务列表显示每个文件的结果，右侧可以直接打开、另存为或定位文件夹" width="1164" height="721" loading="lazy" decoding="async"><figcaption>转换完成：逐个文件显示结果，可打开、另存为、定位文件夹或整批打包</figcaption></figure><figure><img class="shot" src="assets/img/settings.png" alt="设置页：输出位置、深色主题、窗口置顶、关闭到托盘和全局热键" width="1164" height="721" loading="lazy" decoding="async"><figcaption>设置页：输出位置、主题、窗口置顶、关闭到托盘、全局热键</figcaption></figure><figure><img class="shot" src="assets/img/theme-light.png" alt="浅色主题下的转盘界面" width="1164" height="721" loading="lazy" decoding="async"><figcaption>浅色主题：和深色一样好用，白天不刺眼</figcaption></figure></div></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">组件</span><h2>装好就能用，需要更多再补</h2><p>主程序和 FFmpeg 已经打包在安装包里；体积大的引擎是可选的，可以安装时勾选，也可以以后自己装上。</p></div><div class="table-wrap"><table><thead><tr><th>组件</th><th>体积</th><th>用来做什么</th><th>怎么装</th></tr></thead><tbody><tr><td><b>LibreOffice</b></td><td>约 350 MB</td><td>doc / xls / ppt / wps / odt 等旧版办公格式</td><td>安装包里勾选（需要管理员权限），或自行安装</td></tr><tr><td><b>Ghostscript</b></td><td>约 30 MB</td><td>PDF/A 输出、EPS / PS 矢量文件</td><td>安装包里勾选（需要管理员权限），或自行安装</td></tr><tr><td><b>7-Zip</b></td><td>约 2 MB</td><td>rar 等压缩包的解压</td><td>安装包里勾选（需要管理员权限），或自行安装</td></tr><tr><td><b>calibre</b></td><td>约 100 MB</td><td>mobi / azw3 输出，以及 lit / lrf / pdb / chm 等少见电子书</td><td>自行安装，程序会自动从 PATH 找到</td></tr><tr><td><b>FontForge</b></td><td>约 30 MB</td><td>bdf / pcf 位图字体转矢量字体</td><td>自行安装，程序会自动从 PATH 找到</td></tr><tr><td><b>FFmpeg</b></td><td>已内置</td><td>视频、音频、字幕的全部转换</td><td>随安装包打包，装完即用</td></tr></tbody></table></div><p class="note" style="margin-top:18px">没装的组件不影响主程序，只是对应的格式用不了；转换时程序会明确告诉你是缺哪个组件。</p></div></section>
+
+<section class="section alt"><div class="wrap"><div class="section-head"><span class="eyebrow">常见问题</span><h2>关于价格、隐私、格式和使用方法的简短回答</h2><p>更多问题见常见问题页面。</p></div><div class="faq"><details><summary>格式转盘真的免费吗？</summary><div class="faq-body"><p>是的。格式转盘是 MIT 许可的开源软件：没有广告、没有水印、不需要注册登录，也不限制文件数量和大小。源码在 GitHub 上公开，可以自己审查、自己打包。</p></div></details><details><summary>转换时文件会上传到服务器吗？</summary><div class="faq-body"><p>不会。所有转换都在你的电脑上完成，文件从头到尾不离开本机。程序只有一个联网动作：点「检查更新」时去 GitHub 读取最新版本号。安装可选组件时会下载对应的安装包，这一步由你决定是否执行。</p></div></details><details><summary>支持哪些操作系统？</summary><div class="faq-body"><p>目前支持 64 位的 Windows 10（1809 及以上）和 Windows 11。程序依赖系统自带的 WebView2 运行时，Win10 / Win11 一般都已预装；如果目标电脑没有，安装包会自动补装。macOS 和 Linux 暂不支持。</p></div></details><details><summary>支持哪些文件格式？</summary><div class="faq-body"><p>覆盖 18 个大类共 394 种格式：图片、矢量、PDF、文档、表格、演示、文本、电子书、视频、音频、字幕、压缩包、字体、数据、3D 模型、地理数据、CAD 和调色板。完整清单和每种格式能转出的目标，见格式大全页面。</p></div></details><details><summary>需要安装 Microsoft Office 或 LibreOffice 吗？</summary><div class="faq-body"><p>不需要。docx、xlsx、pptx 这类新格式由程序内置的引擎直接转换。只有 doc、xls、ppt、wps、odt 这些旧版办公格式需要 LibreOffice，它可以在安装时勾选，也可以以后自己装上。</p></div></details><details><summary>安装需要管理员权限吗？</summary><div class="faq-body"><p>主程序不需要：默认装给当前用户，装到自己的用户目录下，双击就能用。只有当你勾选了 LibreOffice、Ghostscript、7-Zip 这些可选组件时才需要管理员权限，因为它们要装到系统目录。</p></div></details></div><p style="margin-top:18px"><a href="faq.html">查看全部常见问题 →</a></p></div></section>
+
+<section class="section"><div class="wrap"><div class="cta">
+  <h2>现在就把它装到电脑上</h2>
+  <p>免费下载，无需注册，装完就能用。文件全程留在你的电脑里。</p>
+  <div class="hero-actions">
+    <a class="btn primary big" href="download.html">下载 v1.0.1</a>
+    <a class="btn big" href="https://github.com/hackleivip/dialfile" rel="noopener">在 GitHub 上查看源码</a>
+  </div>
+</div></div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about"><h2>格式转盘 DialFile</h2><p>一个转盘，转出你要的格式。Windows 桌面版格式转换工具，394 种格式、9639 条转换路线，全部在本机离线完成。</p><p><a href="https://github.com/hackleivip/dialfile" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">问题反馈</a></p></div>
+    <div class="footer-col"><h2>产品</h2><ul><li><a href="features.html">功能特性</a></li><li><a href="formats.html">格式大全</a></li><li><a href="download.html">下载安装</a></li><li><a href="changelog.html">更新日志</a></li></ul></div>
+    <div class="footer-col"><h2>使用</h2><ul><li><a href="guide.html#quickstart">快速开始</a></li><li><a href="guide.html#tour">界面导览</a></li><li><a href="guide.html#shortcuts">快捷键</a></li><li><a href="faq.html">常见问题</a></li></ul></div>
+    <div class="footer-col"><h2>支持</h2><ul><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">报告问题</a></li><li><a href="https://github.com/hackleivip/dialfile/issues" rel="noopener">功能建议</a></li><li><a href="about.html#sponsor">赞助作者</a></li><li><a href="https://github.com/hackleivip/dialfile/releases" rel="noopener">全部版本</a></li></ul></div>
+    <div class="footer-col"><h2>关于</h2><ul><li><a href="about.html">关于格式转盘</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT 许可证</a></li><li><a href="about.html#third-party">第三方组件</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 格式转盘 DialFile · 源码以 <a href="https://github.com/hackleivip/dialfile/blob/main/LICENSE" rel="noopener">MIT</a> 授权开源</p>
+    <p class="foot-note">转换全部在本机完成，文件不上传、不联网。</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
