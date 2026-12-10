@@ -246,6 +246,12 @@ def copy_assets() -> None:
 
 # --------------------------------------------------------------------------
 
+def write_cname() -> None:
+    domain = C.SITE.get("custom_domain")
+    if domain:
+        (DIST / "CNAME").write_text(domain + "\n", "utf-8")
+
+
 def main() -> int:
     data = load_registry()
     pages = P.build_all(data)
@@ -256,12 +262,13 @@ def main() -> int:
     write_sitemap(pages)
     write_robots()
     write_manifest()
+    write_cname()
     copy_assets()
     (DIST / ".nojekyll").write_text("", "utf-8")
 
     # 只清理上一版残留的文件（正常重建时几乎没有），不做整目录删除
     keep = {p["path"] for p in pages} | {
-        "sitemap.xml", "robots.txt", "manifest.webmanifest", ".nojekyll"}
+        "sitemap.xml", "robots.txt", "manifest.webmanifest", ".nojekyll", "CNAME"}
     keep |= {f"assets/{p.relative_to(HERE / 'assets').as_posix()}"
              for p in (HERE / "assets").rglob("*") if p.is_file()}
     stale = [f for f in DIST.rglob("*")

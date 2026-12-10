@@ -11,9 +11,11 @@ SITE = {
     "name": "格式转盘",
     "en": "DialFile",
     "tagline": "一个转盘，转出你要的格式",
-    # 线上地址（GitHub Pages 项目站）。改域名时只改这里，生成器会自动重算
+    # 线上地址（自定义域名）。改域名时只改这里，生成器会自动重算
     # canonical、Open Graph、sitemap 与 robots.txt。
-    "base_url": "https://hackleivip.github.io/dialfile",
+    "base_url": "https://dialfile.cn",
+    # 绑到 GitHub Pages 的自定义域名，会写进 dist/CNAME
+    "custom_domain": "dialfile.cn",
     "repo": "https://github.com/hackleivip/dialfile",
     "issues": "https://github.com/hackleivip/dialfile/issues",
     "license": "https://github.com/hackleivip/dialfile/blob/main/LICENSE",

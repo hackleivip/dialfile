@@ -21,7 +21,7 @@
 
 ## 官网
 
-<https://hackleivip.github.io/dialfile/>
+<https://dialfile.cn/>
 
 源码在 `website/`，是纯静态站点，数字（格式数、路线数、分类）直接从程序的注册表导出，改了格式只需要重新构建：
 
