@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hackleivip.github.io/dialfile/sitemap.xml
+Sitemap: https://dialfile.cn/sitemap.xml
