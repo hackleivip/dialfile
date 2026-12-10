@@ -3,7 +3,7 @@
     python build_installer.py            # 用现有的 dist/DialFile
     python build_installer.py --rebuild  # 先重新打包 exe，再打安装包
 
-产物：dist/installer/格式转盘-1.0.1-安装包.exe
+产物：dist/installer/格式转盘-1.0.2-安装包.exe
 """
 
 from __future__ import annotations

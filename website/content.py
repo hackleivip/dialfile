@@ -24,14 +24,14 @@ SITE = {
 # ---------------------------------------------------------------- 发版信息
 
 RELEASE = {
-    "version": "1.0.1",
-    "tag": "v1.0.1",
-    "file": "DialFile-1.0.1-setup.exe",
+    "version": "1.0.2",
+    "tag": "v1.0.2",
+    "file": "DialFile-1.0.2-setup.exe",
     "size": "183 MB",
-    "sha256": "93539e5aa8d5cb8db2d2981cb90e3b0b7068624ff97e3e5638f8a7ea5ffa0e2e",
+    "sha256": "a3c11f2df8f95bfe2d1526280e601a55df41d4cda4de1bed99e616f9536a34e3",
     "date": "2026-12-10",
-    "url": "https://github.com/hackleivip/dialfile/releases/download/v1.0.1/DialFile-1.0.1-setup.exe",
-    "notes": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.1",
+    "url": "https://github.com/hackleivip/dialfile/releases/download/v1.0.2/DialFile-1.0.2-setup.exe",
+    "notes": "https://github.com/hackleivip/dialfile/releases/tag/v1.0.2",
     "all": "https://github.com/hackleivip/dialfile/releases",
 }
 

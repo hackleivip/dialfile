@@ -925,11 +925,17 @@ def build_changelog(data: dict) -> dict:
 <section class="section tight"><div class="wrap"><div class="prose">
   <h2>{TAG} <span class="pill accent">{esc(C.RELEASE["date"])}</span></h2>
   <ul>
-    <li>赞助弹窗换上真实的微信收款码，并放大二维码显示，扫码更方便。</li>
-    <li>赞助说明改为「用微信扫一扫上面的二维码即可」。</li>
+    <li>关于页新增「官方网站」入口，可直接打开
+        <a href="{C.SITE['base_url']}" rel="noopener">{esc(C.SITE['base_url'])}</a>。</li>
     <li>版本号升到 {V}。</li>
   </ul>
   <p><a href="{C.RELEASE['notes']}" rel="noopener">下载 {TAG} →</a></p>
+
+  <h2>v1.0.1 <span class="pill accent">2026-12-10</span></h2>
+  <ul>
+    <li>赞助弹窗换上真实的微信收款码，并放大二维码显示，扫码更方便。</li>
+    <li>赞助说明改为「用微信扫一扫上面的二维码即可」。</li>
+  </ul>
 
   <h2>v1.0.0 <span class="pill accent">2026-12-10</span></h2>
   <ul>
@@ -948,8 +954,8 @@ def build_changelog(data: dict) -> dict:
     return page(
         "changelog.html",
         "更新日志 —— 格式转盘 DialFile",
-        f"格式转盘的版本更新记录：{TAG} 换上真实收款码并放大二维码显示；"
-        "v1.0.0 首个正式版，支持 394 种格式、9639 条转换路线。",
+        f"格式转盘的版本更新记录：{TAG} 关于页新增官方网站入口；"
+        "v1.0.1 换上真实收款码；v1.0.0 首个正式版，支持 394 种格式、9639 条转换路线。",
         body,
         keywords="更新日志,版本,更新,changelog",
         jsonld=[ld_breadcrumb([("首页", ""), ("更新日志", "changelog.html")])],

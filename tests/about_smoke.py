@@ -102,6 +102,13 @@ def main() -> int:
               seg: Array.from(document.querySelectorAll('#themeSeg button')).map(b => b.textContent.trim()),
               sponsor: !!document.querySelector('#sponsorBtn'),
               github: !!document.querySelector('#githubBtn'),
+              siteBtn: !!document.querySelector('#siteBtn'),
+              siteUrl: (() => {
+                const b = document.querySelector('#siteBtn');
+                const row = b && b.closest('.about-row');
+                const d = row && row.querySelector('.d');
+                return d ? d.textContent.trim() : '';
+              })(),
               foot: Array.from(document.querySelectorAll('#aboutBox .about-foot button')).map(b => b.id),
               updateLine: (document.querySelector('#updateLine') || {}).textContent || '',
               autoSwitch: !!document.querySelector('#setAutoUpdate'),
@@ -114,6 +121,9 @@ def main() -> int:
             check("有主题切换", d.get("seg") == ["浅色", "深色", "跟随系统"], str(d.get("seg")))
             check("有赞助按钮", bool(d.get("sponsor")))
             check("有 GitHub 按钮", bool(d.get("github")))
+            check("关于页有官网入口", bool(d.get("siteBtn")), str(d.get("siteUrl")))
+            check("官网地址显示正确", str(d.get("siteUrl", "")).startswith("http"),
+                  str(d.get("siteUrl")))
             check("按钮在页面最后", d.get("foot") == ["sponsorBtn", "githubBtn"], str(d.get("foot")))
             check("有自动检查更新开关", bool(d.get("autoSwitch")))
             check("外壳能打开外部链接", d.get("openUrl") == "function", str(d.get("openUrl")))
@@ -182,6 +192,8 @@ def main() -> int:
                 about = json.loads(r.read().decode("utf-8"))
             url = str((about.get("github") or {}).get("url") or "")
             check("GitHub 地址已配置", url.startswith("http"), url)
+            site = str((about.get("website") or {}).get("url") or "")
+            check("官网地址已配置", site.startswith("http"), site)
         except Exception as exc:  # noqa: BLE001
             check("自检过程无异常", False, repr(exc))
         finally:

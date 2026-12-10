@@ -1012,6 +1012,7 @@ function renderAbout() {
   const a = state.about || {};
   const sp = a.sponsor || {};
   const gh = a.github || {};
+  const site = a.website || {};
   const mode = state.themeMode || 'dark';
   const st = updateStatus();
   const autoOn = autoUpdateOn();
@@ -1040,6 +1041,16 @@ function renderAbout() {
       </div>
       ${(a.intro || []).map((t) => `<p>${esc(t)}</p>`).join('')}
       <div class="about-stats">${stats}<span>本机离线运行</span></div>
+      ${site.url ? `
+      <div class="about-row">
+        <div>
+          <div class="k">${esc(site.label || '官方网站')}</div>
+          <div class="d">${esc(site.url)}</div>
+        </div>
+        <div class="acts">
+          <button class="btn ghost small" id="siteBtn">打开官网</button>
+        </div>
+      </div>` : ''}
     </div>
 
     <div class="card">
@@ -1344,6 +1355,7 @@ function bind() {
     }
     if (btn.id === 'sponsorBtn') { openSponsor(); return; }
     if (btn.id === 'githubBtn') { openExternal((state.about || {}).github && state.about.github.url); return; }
+    if (btn.id === 'siteBtn') { openExternal((state.about || {}).website && state.about.website.url); return; }
   });
 
   // 赞助弹窗
