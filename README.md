@@ -23,7 +23,7 @@
 
 ### 方式一：安装包（推荐）
 
-到 [Releases](../../releases) 下载 `格式转盘-1.0.0-安装包.exe`，双击安装。
+到 [Releases](../../releases/latest) 下载 `DialFile-1.0.0-setup.exe`，双击安装。
 
 - 默认装给当前用户，**不需要管理员权限**
 - 目标电脑没有 WebView2 运行时的话，安装包会自动装上
