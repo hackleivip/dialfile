@@ -29,9 +29,10 @@
 - 目标电脑没有 WebView2 运行时的话，安装包会自动装上
 - FFmpeg 已内置，**不需要另外安装任何东西**就能转视频/音频
 
-### 方式二：绿色版
+### 方式二：绿色版（免安装）
 
-下载 Release 里的 `DialFile.zip`，解压后双击 `DialFile.exe`（`exe` 必须和 `_internal/` 放在一起）。
+把 `dist/DialFile` 整个目录拷走，双击 `DialFile.exe` 即可（`exe` 必须和同级的 `_internal/` 放在一起）。
+这个目录由 `python build_desktop.py` 生成，不随 Release 分发。
 
 ### 方式三：从源码运行
 

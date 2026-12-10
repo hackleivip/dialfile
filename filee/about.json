@@ -8,7 +8,7 @@
     "所有转换都在你自己的电脑上完成：不上传文件、不联网、不收集任何个人信息。"
   ],
   "github": {
-    "url": "https://github.com/KnifeLemon/Filee",
+    "url": "https://github.com/hackleivip/dialfile",
     "label": "GitHub"
   },
   "sponsor": {
@@ -18,7 +18,7 @@
     "note": "用微信或支付宝扫码即可。每一份支持，都是我继续把它做下去的动力，感谢！"
   },
   "update": {
-    "repo": "",
+    "repo": "hackleivip/dialfile",
     "auto_check": true
   },
   "disclaimer": [
