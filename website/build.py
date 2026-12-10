@@ -110,7 +110,10 @@ def rel_prefix(path: str) -> str:
 
 
 def abs_url(path: str) -> str:
-    return f"{BASE}/{path}" if path else f"{BASE}/"
+    # 首页的规范地址用目录形式，避免同一页面出现 index.html 与 / 两个版本
+    if not path or path == "index.html":
+        return f"{BASE}/"
+    return f"{BASE}/{path}"
 
 
 def render(page: dict) -> str:

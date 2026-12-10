@@ -19,6 +19,17 @@
 - **桌面外壳**：无边框窗口 + 自绘标题栏、托盘图标、全局热键、原生文件对话框、单实例接力
 - **两种运行形态**：桌面程序（按本地路径直接转换，结果落在源文件旁边）和本机网页版（`python run.py`）
 
+## 官网
+
+<https://hackleivip.github.io/dialfile/>
+
+源码在 `website/`，是纯静态站点，数字（格式数、路线数、分类）直接从程序的注册表导出，改了格式只需要重新构建：
+
+```bash
+python website/build.py --check   # 生成 website/dist 并做 SEO 自检
+python website/deploy.py          # 发布到 gh-pages 分支
+```
+
 ## 安装
 
 ### 方式一：安装包（推荐）
