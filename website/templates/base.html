@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<meta name="author" content="格式转盘 DialFile">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="theme-color" content="#0b0d1f">
+<link rel="canonical" href="{{CANON}}">
+<link rel="icon" href="{{PREFIX}}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{PREFIX}}assets/img/icon-192.png">
+<link rel="manifest" href="{{PREFIX}}manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="{{PREFIX}}sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="{{OG_TYPE}}">
+<meta property="og:site_name" content="格式转盘 DialFile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANON}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OG_TITLE}}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+
+<link rel="stylesheet" href="{{PREFIX}}assets/site.css">
+<script>
+/* 主题：优先读用户选择，其次跟随系统。放在 head 里避免闪烁。 */
+(function () {
+  try {
+    var saved = localStorage.getItem('dialfile-site-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  } catch (e) {}
+})();
+</script>
+{{JSONLD}}
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{PREFIX}}index.html" aria-label="格式转盘首页">
+      <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#6d5efc" stroke-width="9"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-text">格式转盘<small>DialFile</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      {{NAV}}
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn primary small" href="{{PREFIX}}download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{{BODY}}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    {{FOOTER}}
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {{YEAR}} 格式转盘 DialFile · 源码以 <a href="{{REPO}}/blob/main/LICENSE" rel="noopener">MIT</a> 授权开源</p>
+    <p class="foot-note">转换全部在本机完成，文件不上传、不联网。</p>
+  </div>
+</footer>
+
+<script src="{{PREFIX}}assets/site.js" defer></script>
+</body>
+</html>
