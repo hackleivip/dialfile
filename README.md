@@ -23,7 +23,7 @@
 
 ### 方式一：安装包（推荐）
 
-到 [Releases](../../releases/latest) 下载 `DialFile-1.0.0-setup.exe`，双击安装。
+到 [Releases](../../releases/latest) 下载 `DialFile-1.0.1-setup.exe`，双击安装。
 
 - 默认装给当前用户，**不需要管理员权限**
 - 目标电脑没有 WebView2 运行时的话，安装包会自动装上
@@ -69,7 +69,7 @@ python dialfile.py a.png b.mp4    # 带着文件启动
 pip install -r requirements.txt
 python tools/fetch_deps.py          # FFmpeg + 安装包用的官方安装器 + 中文语言包
 python build_desktop.py             # → dist/DialFile/DialFile.exe
-python build_installer.py           # → dist/installer/格式转盘-1.0.0-安装包.exe（需要 Inno Setup）
+python build_installer.py           # → dist/installer/格式转盘-1.0.1-安装包.exe（需要 Inno Setup）
 ```
 
 Inno Setup：`winget install --id JRSoftware.InnoSetup -e`

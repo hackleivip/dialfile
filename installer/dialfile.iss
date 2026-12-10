@@ -11,7 +11,7 @@
 ;   · LibreOffice / Ghostscript / 7-Zip —— 可选组件，勾选后联网下载并静默安装
 
 #define MyAppName "格式转盘"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppExeName "DialFile.exe"
 #define MyAppPublisher "格式转盘"
 #define SourceDir "..\dist\DialFile"
